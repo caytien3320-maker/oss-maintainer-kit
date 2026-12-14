@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>OSS Maintainer Kit · 开源维护记录</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#174c43"/><g fill="none" stroke="#c3f97e" stroke-width="2.3"><path d="M10 9v14m0-3c0-7 12-2 12-11"/><circle cx="10" cy="8" r="2.4"/><circle cx="22" cy="8" r="2.4"/><circle cx="10" cy="24" r="2.4"/></g></svg>OSS Maintainer Kit</div>
+  <nav><a href="https://openai.com/form/codex-for-oss/" target="_blank" rel="noopener noreferrer">官方申请 <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">GITHUB <i></i> MAINTAINER REPORT</div>
+    <h1>整理你的开源维护记录</h1>
+    <p>查看仓库近 90 天的活动，补充你负责的工作，导出带来源的英文报告。</p>
+    <svg aria-hidden="true" class="branch" viewBox="0 0 300 110" fill="none">
+      <g stroke="#bfd1c3" stroke-width="1.4" stroke-dasharray="3 6"><path d="M5 26h286M5 57h286M5 88h286"/></g>
+      <g stroke="#1c6854" stroke-width="3" stroke-linecap="round"><path d="M16 57h262"/><path d="M44 57C77 57 61 26 96 26h55c38 0 18 31 55 31"/><path d="M114 57c28 0 20 31 50 31h80"/></g>
+      <g stroke="#1c6854" stroke-width="3" fill="#fcfcf7"><circle cx="44" cy="57" r="6"/><circle cx="114" cy="57" r="6"/><circle cx="111" cy="26" r="6"/><circle cx="206" cy="57" r="6"/><circle cx="244" cy="88" r="6"/><circle cx="278" cy="57" r="8" fill="#bced78"/></g>
+    </svg>
+  </section>
+
+  <form id="lookup" class="panel" novalidate>
+    <div class="line"><label for="repo">公开仓库</label><button type="button" class="plain" id="demo">试用离线示例 ↗</button></div>
+    <div class="controls">
+      <div class="address"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 17h16M8 7h8"/></svg>
+        <input id="repo" type="text" autocomplete="off" placeholder="owner/repo 或 GitHub 仓库链接" aria-describedby="privacy" autocapitalize="off" spellcheck="false" required>
+      </div>
+      <button id="run" class="primary" type="submit">读取仓库 <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="note" id="privacy">只向 GitHub 发送仓库查询。个人说明仅在本地处理，切换仓库前请先导出。</div>
+    <div id="message" role="status" aria-live="polite"></div>
+  </form>
+
+  <div class="columns">
+    <article class="panel" id="dataPanel" aria-labelledby="dataTitle">
+      <div class="line"><h2 id="dataTitle">仓库概况</h2><span class="badge" id="badge">等待读取</span></div>
+      <div id="data"></div>
+      <hr>
+      <div class="line"><h2>申请前自查</h2><small id="progress">0 / 4</small></div>
+      <progress aria-label="自查进度" id="track" max="4" value="0"></progress>
+      <div id="checks">
+        <label><input type="checkbox">GitHub 主页和项目仓库均可公开访问</label>
+        <label><input type="checkbox">我能用链接说明自己负责的维护工作</label>
+        <label><input type="checkbox">我已核对数据和申请邮箱，已移除保密信息</label>
+        <label><input type="checkbox">我已阅读<a href="https://learn.chatgpt.com/docs/codex-for-oss-terms" target="_blank" rel="noopener noreferrer">项目条款 ↗</a></label>
+      </div>
+      <p class="note">这些提示仅供准备材料时参考。项目是否入选由 OpenAI 评审。</p>
+    </article>
+
+    <section class="panel" aria-labelledby="roleTitle">
+      <div class="line"><h2 id="roleTitle">我的维护工作</h2><small>仅在本地处理</small></div>
+      <form id="personal" autocomplete="off">
+        <label for="role">我的职责</label>
+        <select id="role"><option value="">按实际情况选择</option><option value="primary">主要维护者 · Primary maintainer</option><option value="core">核心维护者 · Core maintainer</option></select>
+        <label for="responsibility">我具体做了什么</label>
+        <textarea id="responsibility" rows="2" maxlength="650" placeholder="用英文描述你已完成的工作，例如修复的具体问题。"></textarea>
+        <label for="proof">维护记录链接</label>
+        <input type="url" aria-describedby="proofError" id="proof" placeholder="https://github.com/owner/repo/pull/…" maxlength="600" spellcheck="false">
+        <div id="proofError" class="note warning" role="status"></div>
+        <label for="plan">准备让 Codex 协助的任务</label>
+        <textarea id="plan" rows="2" maxlength="650" placeholder="用英文写一个具体计划，例如为解析器补充边界测试。"></textarea>
+        <p class="note">文字会原样写入报告。仓库总量与个人贡献分开列出。</p>
+      </form>
+    </section>
+  </div>
+  <section class="report" aria-labelledby="reportTitle">
+    <div class="line"><div><h2 id="reportTitle">英文报告预览</h2><span class="report-note">MARKDOWN</span></div>
+      <div class="actions"><button id="copy" disabled>复制</button><button class="export" id="download" disabled>下载 .md ↓</button></div>
+    </div>
+    <pre id="result" tabindex="0">读取公开仓库或试用示例后，这里会显示可核查的维护记录。</pre>
+    <p id="reportStatus" role="status"></p>
+  </section>
+</main>
+<footer class="wrap">独立开源工具 · 与 GitHub 和 OpenAI 无隶属关系 · 不会自动提交申请</footer>
+<script src="evidence.js"></script>
+<script src="report.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
