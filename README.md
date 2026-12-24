@@ -42,6 +42,10 @@ Exit codes are 0 for a completed report (possibly with warnings), 1 for a failed
 
 Each lookup makes up to six unauthenticated GET requests to the [GitHub REST API](https://docs.github.com/en/rest). Search results depend on the GitHub index and can change over time. An unavailable count is left unknown, never silently converted to zero. A missing release or license identifier does not rule out tags, releases elsewhere or a custom license.
 
+Unauthenticated lookups share GitHub’s public hourly quota. If a report says the request was rate-limited, wait until the reset time in the error and try again. Checking several repositories in a row can use up that quota.
+
+未登录查询共用 GitHub 的公开额度。若提示请求被限制，请等到错误里给出的时间后再试。连续查看多个仓库时，更容易用完这一额度。
+
 ### Using the report for maintainership applications
 
 Start with one record a reviewer can open. Describe the decision you made, the change you shipped or the issue you resolved. Keep a future task separate from completed work. The supporting link is checked for repository and URL format only. Verify authorship and permissions yourself.
@@ -60,7 +64,7 @@ Run the offline tests with Node.js 20+ from this directory.
 node --test
 ```
 
-Fixtures cover URL validation, empty repositories, incomplete API responses, rate limits, dated search links, Markdown export and cross-project state changes. See [CONTRIBUTING.md](CONTRIBUTING.md) for changes and [SECURITY.md](SECURITY.md) for private reporting.
+Fixtures cover URL validation, empty repositories, incomplete API responses, rate limits, dated search links, Markdown export and cross-project state changes. GitHub Actions runs the same `node --test` command on Node.js 20 and 24. See [CONTRIBUTING.md](CONTRIBUTING.md) for changes and [SECURITY.md](SECURITY.md) for private reporting.
 
 ## License
 

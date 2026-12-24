@@ -44,6 +44,12 @@
         });
         if (response.status === missingStatus) return null;
         if (response.status === 403 || response.status === 429) {
+          const remaining = response.headers?.get?.('x-ratelimit-remaining');
+          const reset = response.headers?.get?.('x-ratelimit-reset');
+          if (remaining === '0' && reset && /^\d+$/.test(reset)) {
+            throw new Error('GitHub rate-limited this request. Try again after ' +
+              new Date(Number(reset) * 1000).toISOString() + '.');
+          }
           throw new Error('GitHub denied access or rate-limited this request. Try again later.');
         }
         if (response.status === 404) throw new Error('Public repository not found.');

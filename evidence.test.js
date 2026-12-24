@@ -40,6 +40,9 @@ function fixture(overrides = {}) {
     const reply = replies[key];
     if (reply instanceof Error) throw reply;
     if (typeof reply === 'number') return new Response(null, { status: reply });
+    if (reply && reply.httpStatus) {
+      return new Response(null, { status: reply.httpStatus, headers: reply.headers });
+    }
     return Response.json(reply);
   }
   return { calls, inspect: () => inspectRepo('example/tool', { now, fetchImpl }) };
@@ -114,6 +117,15 @@ test('does not report unrecognized licenses or invalid event URLs as verified', 
   assert.equal(info.license, null);
   assert.equal(info.latestRelease, null);
   assert.equal(info.warnings.length, 1);
+});
+
+test('names the reset time when GitHub reports an exhausted rate limit', async () => {
+  const reset = '1798089773';
+  const instance = fixture({
+    repo: { httpStatus: 403, headers: { 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': reset } }
+  });
+  await assert.rejects(instance.inspect(), /rate-limited this request\. Try again after 2026-12-24T05:22:53\.000Z/);
+  assert.equal(instance.calls.length, 1);
 });
 
 test('stops after a failed or non-public repository lookup', async () => {
