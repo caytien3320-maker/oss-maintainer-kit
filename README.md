@@ -64,7 +64,7 @@ Run the offline tests with Node.js 20+ from this directory.
 node --test
 ```
 
-Fixtures cover URL validation, empty repositories, incomplete API responses, rate limits, dated search links, Markdown export and cross-project state changes. See [CONTRIBUTING.md](CONTRIBUTING.md) for changes and [SECURITY.md](SECURITY.md) for private reporting.
+Fixtures cover URL validation, empty repositories, incomplete API responses, rate limits, dated search links, Markdown export and cross-project state changes. GitHub Actions runs the same `node --test` command on Node.js 20 and 24. See [CONTRIBUTING.md](CONTRIBUTING.md) for changes and [SECURITY.md](SECURITY.md) for private reporting.
 
 ## License
 
